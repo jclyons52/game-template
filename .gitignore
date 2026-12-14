@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+coverage
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Generated from assets-source/ by `npm run assets:optimize`
+# (kept in git by default so deploys don't need the pipeline — uncomment if you
+# prefer to build them at deploy time instead)
+# public/models/*.glb
+
+# Blender backups next to exported sources
+assets-source/*.blend1
+assets-source/*.blend2
