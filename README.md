@@ -7,6 +7,9 @@ browser 3D games. You get the boring-but-essential parts of a game project on
 day one — game states, save data, input abstraction, audio, a tuned character
 controller, an asset pipeline, tests — and a working level to prove it all runs.
 
+**▶ [Play the demo](https://jclyons52.github.io/game-template/)** &nbsp;·&nbsp;
+no install, runs in the browser.
+
 Built with **React Three Fiber** (3D), **Rapier** (physics), **postprocessing**
 (bloom), **three-mesh-bvh** (fast raycasts) and **glTF Transform** (asset
 pipeline).
