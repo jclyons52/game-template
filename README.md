@@ -62,7 +62,7 @@ commit. Then edit two files and you have your own game:
   and a one-way quality downgrade when the frame rate sags.
 - **glTF pipeline**: `assets-source/*.glb` → dedup/prune/weld/flatten/join →
   meshopt → `public/models/*.glb`, with a manifest and `useModel()` loader.
-- **34+ unit tests** over the parts you can test without a GPU: state machine,
+- **45 unit tests** over the parts you can test without a GPU: state machine,
   save parsing, input mapping, scoring, and level-design invariants (crystal
   reachability, headroom at spawn, gap-jump reach).
 
@@ -124,7 +124,7 @@ docs/
 
 ```bash
 npm run typecheck   # tsc -b
-npm test            # 44 unit tests
+npm test            # 45 unit tests
 npm run build       # tsc -b && vite build
 npm run check       # all three
 npm run lint        # oxlint

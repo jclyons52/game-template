@@ -8,7 +8,7 @@ Notes for coding agents (and future me) working in this repository.
 npm install
 npm run dev              # vite dev server, http://localhost:5173
 npm run typecheck        # tsc -b  (strict, noUnusedLocals, erasableSyntaxOnly)
-npm test                 # vitest run (44 tests, ~150 ms)
+npm test                 # vitest run (45 tests, ~150 ms)
 npm run build            # tsc -b && vite build
 npm run check            # all of the above, in order
 npm run lint             # oxlint

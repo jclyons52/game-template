@@ -86,6 +86,16 @@ describe('run lifecycle', () => {
     expect(useGameStore.getState().timeLeft).toBeLessThan(start)
   })
 
+  it('still loses the full amount of time at high frame rates', () => {
+    useGameStore.getState().startRun()
+    const start = useGameStore.getState().timeLeft
+    // 60 frames at 60 fps is one second, however it is batched.
+    for (let i = 0; i < 60; i++) useGameStore.getState().tick(1 / 60)
+    const lost = start - useGameStore.getState().timeLeft
+    expect(lost).toBeGreaterThan(0.9)
+    expect(lost).toBeLessThan(1.1)
+  })
+
   it('charges a fall penalty but never below zero', () => {
     useGameStore.getState().startRun()
     useGameStore.setState({ timeLeft: 2 })

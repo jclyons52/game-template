@@ -43,6 +43,16 @@ export interface GameStore {
 
 const initialSave = readSave()
 
+/**
+ * Time that has passed but has not been published to the store yet.
+ *
+ * `tick` accumulates here and only writes once 0.1 s is due, so the HUD paints
+ * ~10x/second instead of 60x. It must be an accumulator rather than a simple
+ * "is this a new bucket?" check: the clock has to advance by the *consumed* dt,
+ * not by one frame, or it would never cross a bucket at high frame rates.
+ */
+let pendingClock = 0
+
 export const useGameStore = create<GameStore>()((set, get) => ({
   phase: 'menu',
   score: 0,
@@ -58,6 +68,7 @@ export const useGameStore = create<GameStore>()((set, get) => ({
     const { phase } = get()
     if (!canTransition(phase, 'playing')) return
     sfx.enabled = get().save.settings.sfx
+    pendingClock = 0
     set({
       phase: assertTransition(phase, 'playing'),
       score: 0,
@@ -119,22 +130,23 @@ export const useGameStore = create<GameStore>()((set, get) => ({
   },
 
   /**
-   * Called once per frame while playing. Time is quantised to 0.1 s before it
-   * hits the store, so the HUD re-renders 10x/second instead of 60x.
+   * Called once per frame while playing. Time is accumulated and published in
+   * 0.1 s steps, so the HUD re-renders 10x/second instead of 60x — while the
+   * clock itself stays exact.
    */
   tick: (dt) => {
     const { phase, timeLeft, elapsed } = get()
     if (phase !== 'playing') return
 
-    const nextTime = Math.max(0, timeLeft - dt)
-    const nextElapsed = elapsed + dt
-    if (nextTime <= 0) {
-      set({ timeLeft: 0, elapsed: nextElapsed })
-      get().finish(false)
-      return
-    }
-    if (Math.ceil(nextTime * 10) === Math.ceil(timeLeft * 10)) return
-    set({ timeLeft: nextTime, elapsed: nextElapsed })
+    pendingClock += dt
+    if (pendingClock < 0.1 && timeLeft - pendingClock > 0) return
+
+    const step = pendingClock
+    pendingClock = 0
+
+    const nextTime = Math.max(0, timeLeft - step)
+    set({ timeLeft: nextTime, elapsed: elapsed + step })
+    if (nextTime <= 0) get().finish(false)
   },
 
   finish: (won) => {

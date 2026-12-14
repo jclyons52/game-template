@@ -13,12 +13,13 @@ const KNOB_RANGE = 46
  */
 export function TouchControls() {
   const phase = useGameStore((s) => s.phase)
-  const [isTouch, setIsTouch] = useState(false)
+  const [isTouch, setIsTouch] = useState(
+    () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches,
+  )
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
     const query = window.matchMedia('(pointer: coarse)')
-    setIsTouch(query.matches)
     const onChange = (event: MediaQueryListEvent) => setIsTouch(event.matches)
     query.addEventListener('change', onChange)
     return () => query.removeEventListener('change', onChange)
