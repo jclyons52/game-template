@@ -2,10 +2,10 @@
 /**
  * Start a new game from this template.
  *
- *   npm run new-game -- my-game            # copy into ./my-game
- *   npm run new-game -- ../my-game         # copy anywhere
- *   npm run new-game -- my-game --install  # …and npm install
- *   npm run new-game -- my-game --git      # …and git init + first commit
+ *   npm run new-game -- ../my-game       # sibling of the template (the usual)
+ *   npm run new-game -- ~/code/my-game   # anywhere outside the template
+ *   npm run new-game -- ../my-game --install  # …and npm install
+ *   npm run new-game -- ../my-game --git      # …and git init + first commit
  *
  * It copies everything except build output and dependencies, then rewrites the
  * package name, the page title and the README heading so the new project does
@@ -39,6 +39,16 @@ Start a new game from game-template.
 const target = path.resolve(process.cwd(), name)
 if (target === templateRoot) {
   console.error('Refusing to copy the template onto itself.')
+  process.exit(1)
+}
+// Node cannot copy a directory into itself, and a nested copy would try to
+// include itself — the target must live outside the template.
+const insideTemplate = !path.relative(templateRoot, target).startsWith('..')
+if (insideTemplate) {
+  console.error(
+    `${target} is inside the template.\n` +
+      `Pick a path outside it, e.g.:\n    npm run new-game -- ../${path.basename(target)}`,
+  )
   process.exit(1)
 }
 if (existsSync(target)) {
